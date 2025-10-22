@@ -1,0 +1,261 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Hiragino Kaku Gothic ProN', 'Meiryo', sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+h1 {
+    text-align: center;
+    color: white;
+    margin-bottom: 20px;
+    font-size: 28px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.input-display {
+    margin-bottom: 15px;
+}
+
+#inputArea {
+    width: 100%;
+    min-height: 100px;
+    padding: 15px;
+    font-size: 18px;
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    resize: vertical;
+    font-family: 'Hiragino Kaku Gothic ProN', 'Meiryo', sans-serif;
+    background: white;
+}
+
+.keyboard-controls {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.mode-button,
+.clear-button,
+.backspace-button {
+    flex: 1;
+    padding: 12px;
+    font-size: 16px;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    font-family: 'Hiragino Kaku Gothic ProN', 'Meiryo', sans-serif;
+}
+
+.mode-button {
+    background: #4CAF50;
+    color: white;
+}
+
+.mode-button:hover {
+    background: #45a049;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+.clear-button {
+    background: #f44336;
+    color: white;
+}
+
+.clear-button:hover {
+    background: #da190b;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+.backspace-button {
+    background: #ff9800;
+    color: white;
+}
+
+.backspace-button:hover {
+    background: #e68900;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+.keyboard {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.key {
+    position: relative;
+    aspect-ratio: 1;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    cursor: pointer;
+    transition: all 0.1s;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.key:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 8px rgba(0, 0, 0, 0.15);
+}
+
+.key:active,
+.key.active {
+    transform: scale(0.95);
+    background: #e3f2fd;
+}
+
+.center-char {
+    font-size: 28px;
+    font-weight: bold;
+    color: #333;
+    z-index: 2;
+}
+
+.flick-hints {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.hint {
+    position: absolute;
+    font-size: 14px;
+    color: #666;
+    font-weight: normal;
+}
+
+.hint-up {
+    top: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.hint-down {
+    bottom: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.hint-left {
+    left: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.hint-right {
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.instructions {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.instructions h3 {
+    color: #333;
+    margin-bottom: 10px;
+    font-size: 18px;
+}
+
+.instructions ul {
+    list-style-position: inside;
+    color: #666;
+    line-height: 1.8;
+}
+
+.instructions li {
+    margin-bottom: 5px;
+}
+
+/* モバイル対応 */
+@media (max-width: 480px) {
+    body {
+        padding: 10px;
+    }
+
+    h1 {
+        font-size: 22px;
+        margin-bottom: 15px;
+    }
+
+    #inputArea {
+        min-height: 80px;
+        font-size: 16px;
+        padding: 12px;
+    }
+
+    .keyboard {
+        gap: 8px;
+    }
+
+    .center-char {
+        font-size: 24px;
+    }
+
+    .hint {
+        font-size: 12px;
+    }
+
+    .instructions {
+        padding: 15px;
+    }
+
+    .instructions h3 {
+        font-size: 16px;
+    }
+
+    .instructions ul {
+        font-size: 14px;
+    }
+}
+
+/* タブレット対応 */
+@media (min-width: 481px) and (max-width: 768px) {
+    .keyboard {
+        max-width: 500px;
+        margin: 0 auto 20px;
+    }
+}
+
+/* アニメーション効果 */
+@keyframes keyPress {
+    0% { transform: scale(1); }
+    50% { transform: scale(0.95); }
+    100% { transform: scale(1); }
+}
+
+.key.pressed {
+    animation: keyPress 0.1s ease-in-out;
+}

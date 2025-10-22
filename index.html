@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>フリック入力キーボード</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>フリック入力キーボード</h1>
+
+        <div class="input-display">
+            <textarea id="inputArea" placeholder="ここに入力されます" readonly></textarea>
+        </div>
+
+        <div class="keyboard-controls">
+            <button id="modeToggle" class="mode-button">あ → ア</button>
+            <button id="clearButton" class="clear-button">クリア</button>
+            <button id="backspace" class="backspace-button">←</button>
+        </div>
+
+        <div id="keyboard" class="keyboard">
+            <!-- キーボードはJavaScriptで動的に生成 -->
+        </div>
+
+        <div class="instructions">
+            <h3>使い方：</h3>
+            <ul>
+                <li>タップ：中央の文字が入力されます</li>
+                <li>フリック：上下左右にスワイプして他の文字を入力</li>
+                <li>モード切替：「あ → ア」ボタンでひらがな/カタカナを切り替え</li>
+            </ul>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
